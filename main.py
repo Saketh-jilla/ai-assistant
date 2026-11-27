@@ -7,7 +7,14 @@ client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 print("AI Assistant is started. Type 'exit' to quit.\n")
 history =[]
+if os.path.exists("memory.txt"):
+    with open("memory.txt", "r",encoding="utf-8") as f:
+        history = f.read().splitlines()
+        print(f"Loaded {len(history)} lines of memory from last time.\n")
 
+def save_memory():
+    with open("memory.txt", "w",encoding="utf-8") as f :
+        f.write("\n".join(history))
 while True:
     question = input("You: ")
     if question.lower()=="exit":
@@ -21,4 +28,6 @@ while True:
     )
     print(f"\nAI: {response.text}\n")
     history.append(f"AI: {response.text}")
-    
+
+    save_memory()
+
